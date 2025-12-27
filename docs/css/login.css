@@ -1,0 +1,217 @@
+/* ===============================
+   LOCK / DIM / CARD LAYOUT
+   =============================== */
+
+/* Прячем приложение, пока не залогинены */
+body.locked .topbar, body.locked .sidebar, body.locked .header,
+body.locked main.center, body.locked #chatbar, body.locked .chat-window{ display:none !important;}
+
+/* Затемняем фон под карточкой */
+body.locked::before{
+  content:""; position:fixed; inset:0;
+  background:radial-gradient(60% 60% at 50% 30%, rgba(0,0,0,.35), rgba(0,0,0,.78));
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  z-index:1990; animation:fadeIn .28s ease both;
+}
+/* Центрируем карточку логина */
+/* затемнение */
+body.locked::before{
+  content:""; position:fixed; inset:0;
+  background:radial-gradient(60% 60% at 50% 30%, rgba(0,0,0,.35), rgba(0,0,0,.78));
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  z-index:1990; animation:fadeIn .28s ease both;
+}
+
+/* карточка */
+.login-card{
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(440px, calc(100vw - 32px));
+  background:rgba(0,0,0,.52);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px; padding:clamp(16px, 2.4vw, 24px);
+  text-align:center; backdrop-filter:blur(10px); box-shadow:0 20px 60px rgba(0,0,0,.45);
+  z-index:2000; animation:fadeIn .28s ease both;
+}
+.profile-icon{ width:64px; height:64px; margin-bottom:16px; }
+.input-group{
+  display:flex; align-items:center; gap:10px; margin:12px 0;
+  background:#050505; border:1px solid rgba(255,255,255,.10);
+  border-radius:10px; padding:10px 12px;
+}
+.input-group:focus-within{ border-color:rgba(157,47,255,.65); box-shadow:0 0 0 3px rgba(157,47,255,.18); }
+.icon{ width:18px; height:18px; opacity:.9; }
+.input-group input{
+  flex:1; background:transparent; border:0; outline:0; color:#fff; font-size:14px; min-height:40px;
+}
+.actions{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+.remember{ display:flex; align-items:center; gap:6px; font-size:13px; color:rgba(255,255,255,.85); }
+.enter-btn{
+  appearance:none; border:0; cursor:pointer;
+  background:linear-gradient(180deg, #9d2fff, #7a1aff);
+  color:#fff; font-weight:600; border-radius:10px; padding:10px 18px; min-height:44px;
+  box-shadow:0 10px 26px rgba(125,0,255,.35); transition:transform .08s, filter .2s;
+}
+.enter-btn:hover{ filter:brightness(1.05); } .enter-btn:active{ transform:translateY(1px) scale(.99); }
+
+/* успех + скрытие */
+.login-card.success{ border-color:rgba(0,255,153,.85); box-shadow:0 0 0 2px rgba(0,255,153,.6), 0 0 28px rgba(0,255,153,.45), inset 0 0 18px rgba(0,255,153,.22); }
+.login-card.hide{ animation:fadeOut .35s ease both; pointer-events:none; }
+/* Подсветка сверху */
+.login-card::before{
+  content:"";
+  position:absolute;
+  inset: 0 0 50% 0; /* верхняя половина */
+  background: radial-gradient(ellipse at top, rgba(131,0,129,.42) 0%, rgba(0,0,0,0) 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.login-card > *{ position:relative; z-index:1; }
+
+/* Заголовок/иконка */
+.profile-icon{
+  width: 64px; height:64px;
+  margin-bottom: 16px;
+}
+.login-title{
+  margin: 0 0 10px 0;
+  font-size: clamp(18px, 2.6vw, 22px);
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* Поля */
+.input-group{
+  display:flex; align-items:center;
+  gap:10px;
+  background:#050505;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:10px;
+  padding:10px 12px;
+  margin: 12px 0;
+}
+.input-group:focus-within{
+  border-color: rgba(157,47,255,.65);
+  box-shadow: 0 0 0 3px rgba(157,47,255,.18);
+}
+.icon{ width:18px; height:18px; opacity:.9; }
+.input-group input{
+  flex:1;
+  background:transparent;
+  border:none; outline:none;
+  color:#fff;
+  font-size: 14px;
+  min-height: 40px; /* крупнее на тач-устройствах */
+}
+.input-group input::placeholder{ color: rgba(255,255,255,.65); }
+
+/* Действия */
+.actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top: 10px;
+}
+.remember{
+  display:flex; align-items:center; gap:6px;
+  font-size: 13px; color: rgba(255,255,255,.85);
+}
+.enter-btn{
+  appearance:none; border:none; cursor:pointer;
+  background: linear-gradient(180deg,#9d2fff,#7a1aff);
+  color:#fff; font-weight:600;
+  border-radius:10px;
+  padding: 10px 18px;
+  min-height: 44px; /* touch target */
+  transition: transform .08s ease, filter .2s ease;
+  box-shadow: 0 10px 26px rgba(125,0,255,.35);
+}
+.enter-btn:active{ transform: translateY(1px) scale(.99); }
+.enter-btn:hover{ filter: brightness(1.05); }
+
+/* Разделитель и подсказка */
+.divider-text{
+  margin: 14px auto 10px;
+  width: 100%;
+  max-width: 320px;
+  color: rgba(255,255,255,.7);
+  font-size: 12px;
+  display:flex; align-items:center; gap:10px;
+}
+.divider-text::before,
+.divider-text::after{
+  content:""; flex:1;
+  height:1px; background: rgba(255,255,255,.14);
+}
+.login-hint{ margin: 12px 0 0; font-size: 12px; color: rgba(255,255,255,.6); }
+
+/* Google кнопка (GIS рисует сам элемент; чуть правим отступы при необходимости) */
+.g_id_signin{ display:inline-block; transform: translateZ(0); }
+
+/* Анимации появления/скрытия */
+.login-card.hide{ animation: fadeOut .35s ease both; pointer-events:none; }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes fadeOut{ to{opacity:0} }
+
+/* Успешный зелёный GLOW */
+.login-card.success{
+  border-color: rgba(0,255,153,.85);
+  box-shadow:
+    0 0 0 2px rgba(0,255,153,.6),
+    0 0 28px rgba(0,255,153,.45),
+    inset 0 0 18px rgba(0,255,153,.22);
+  animation: successGlow 500ms ease;
+}
+@keyframes successGlow{
+  0%{
+    box-shadow:
+      0 0 0 0 rgba(0,255,153,0),
+      0 0 0 rgba(0,255,153,0),
+      inset 0 0 0 rgba(0,255,153,0);
+  }
+  60%{
+    box-shadow:
+      0 0 0 3px rgba(0,255,153,.75),
+      0 0 36px rgba(0,255,153,.55),
+      inset 0 0 20px rgba(0,255,153,.28);
+  }
+  100%{
+    box-shadow:
+      0 0 0 2px rgba(0,255,153,.6),
+      0 0 28px rgba(0,255,153,.45),
+      inset 0 0 18px rgba(0,255,153,.22);
+  }
+}
+
+/* ===============================
+   RESPONSIVE / MOBILE POLISH
+   =============================== */
+
+/* мобильная полировка */
+@media (max-width:640px){
+  .login-card{ width:min(480px, calc(100vw - 24px)); border-radius:14px; padding:clamp(14px, 4vw, 20px); }
+  .actions{ flex-wrap:wrap; gap:12px; }
+  .remember{ order:2; width:100%; }
+  .enter-btn{ order:1; width:100%; }
+}
+@media (max-width:380px){
+  .login-card{ width:calc(100vw - 18px); border-radius:12px; padding:14px; }
+  .icon{ width:16px; height:16px; }
+  .input-group input{ font-size:13.5px; min-height:42px; }
+}
+
+/* Безопасные отступы для "чёлки" и жестовой панели */
+@supports(padding:max(0px)){
+  body.locked .login-card{
+    margin-top: max(0px, env(safe-area-inset-top));
+    margin-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+  .login-card{ padding-bottom: max(clamp(14px, 4vw, 20px), env(safe-area-inset-bottom)); }
+}
+
+/* Prefer-reduced-motion: минимизируем эффекты */
+@media (prefers-reduced-motion: reduce){
+  body.locked::before{ animation: none; }
+  .login-card{ animation: none !important; }
+  .login-card.hide{ animation: none !important; opacity: 0; }
+}
