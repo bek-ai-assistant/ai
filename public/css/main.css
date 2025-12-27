@@ -1,0 +1,310 @@
+:root{
+  --purple:#830081;
+  --ink:#0b0910;
+  --glass:rgba(18,16,24,.55);
+  --stroke:rgba(255,255,255,.08);
+  --hint:rgba(255,255,255,.45);
+   --theme-base: #830081;        /* main purple */
+  --theme-light: #9d2fff;       /* neon */
+  --theme-dark: #520052;        /* deep background */
+  --theme-glow: rgba(131,0,129,.55);
+  --theme-light-glow: rgba(157,47,255,.85); 
+}
+
+/* ====== RESET / BASE ====== */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:#fff;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background-color:#000;
+  background-image: radial-gradient(
+    circle at 50% -10%,
+    rgba(131,0,129,.85) 0%,
+    rgba(131,0,129,.55) 20%,
+    rgba(131,0,129,.30) 40%,
+    rgba(131,0,129,.12) 60%,
+    rgba(131,0,129,0) 80%
+  );
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  transition:background-image .4s ease;
+}
+
+/* Grey lighting mode */
+body.grey-mode{
+  background-image: radial-gradient(
+    circle at 50% -10%,
+    rgba(60,60,60,.85) 0%,
+    rgba(45,45,45,.55) 20%,
+    rgba(35,35,35,.30) 40%,
+    rgba(25,25,25,.12) 60%,
+    rgba(20,20,20,0) 80%
+  );
+}
+/* Right-side starfield */
+#right-starfield {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 260px;       /* same width as left */
+  height: 100vh;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0.75;
+}
+
+/* stars on right */
+.right-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #9d2fff);
+  box-shadow: 0 0 6px #9d2fff;
+  filter: blur(0.5px);
+  animation: rightStarTwinkle var(--twinkle-time) infinite ease-in-out;
+}
+
+/* same twinkle as left, but separate selector */
+@keyframes rightStarTwinkle {
+  0%   { opacity: 0.2; transform: scale(0.8); }
+  50%  { opacity: 1;   transform: scale(1.4); }
+  100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+/* subtle drift */
+@keyframes rightStarDrift {
+  0%   { transform: translate(0,0); }
+  100% { transform: translate(var(--dx), var(--dy)); }
+}
+
+/* Left-side starfield container */
+#left-starfield {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;         /* adjust width */
+  height: 100vh;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0.75;        /* subtle */
+}
+
+/* individual stars */
+.left-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #9d2fff);
+  box-shadow: 0 0 6px #9d2fff;
+  filter: blur(0.5px);
+  animation: leftStarTwinkle var(--twinkle-time) infinite ease-in-out;
+}
+
+/* twinkle animation */
+@keyframes leftStarTwinkle {
+  0%   { opacity: 0.2; transform: scale(0.8); }
+  50%  { opacity: 1;   transform: scale(1.4); }
+  100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+/* slight drifting effect for depth */
+@keyframes leftStarDrift {
+  0%   { transform: translate(0,0); }
+  100% { transform: translate(var(--dx), var(--dy)); }
+}
+
+/* === COMET PARTICLE === */
+.comet {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff, #9d2fff);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  filter: blur(1px);
+  opacity: 0;
+  transform: translate3d(0,0,0);
+}
+
+.comet::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 4px;
+  top: 1px;
+  left: -38px;
+  background: linear-gradient(to right, rgba(255,255,255,0), #9d2fff);
+  border-radius: 4px;
+  filter: blur(3px);
+}
+
+/* fade + move */
+@keyframes cometFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: var(--comet-translate) scale(1);
+  }
+}
+
+/* ====== SPLASH ====== */
+#splash{
+  position:fixed; inset:0;
+  background: radial-gradient(circle at 50% -10%, rgba(131,0,129,.85), #000);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  z-index:9999; color:#fff;
+  opacity:1; pointer-events:auto;
+}
+.loader{
+  width:16px; height:14px; display:flex; align-items:center; justify-content:center;
+  animation:spin 3s linear infinite;
+}
+.splash-content{ display:flex; align-items:center; justify-content:center; gap:10px; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.fade-out{ animation: fadeOut .6s ease forwards; }
+@keyframes fadeOut{ to{ opacity:0; visibility:hidden; } }
+
+/* ====== HEADER ====== */
+.header{
+  position:fixed;
+  top: clamp(32px, 6vh, 72px);
+  left:0; right:0;
+  text-align:center;
+  padding: 0 clamp(8px, 3vw, 24px);
+  z-index:10;
+}
+
+/* ====== MAIN CENTER (hero) ====== */
+.center{
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap: clamp(18px, 4.2vh, 35px);
+  text-align:center;
+  padding: clamp(8px, 2vw, 16px);
+  padding-top: max(clamp(60px, 8vh, 120px), env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+.subtitle{
+  margin:0;
+  font-size: clamp(12px, 1.4vw, 16px);
+  color:#fff;
+}
+
+/* typing helper (если используешь) */
+.nametype{ --n:21; }
+.nametype::before{
+  content: attr(data-text);
+  display:inline-block; white-space:nowrap; overflow:hidden; width:0ch;
+  border-right:2px solid #fff;
+  animation: typing 1.5s steps(var(--n)) forwards, blink 1.5s steps(1,end) infinite;
+}
+@keyframes typing{ to{ width: var(--n)ch; } }
+@keyframes blink{ 50%{ border-color:transparent; } }
+
+
+/* ====== MAIN PURPLE CIRCLE (big mic) ====== */
+
+
+.circle {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(179,0,176,1), #520052);
+  box-shadow:
+    0 0 60px 20px rgba(131,0,129,.55),
+    inset 0 0 30px rgba(255,255,255,.12);
+}
+
+
+.circle{
+  width: clamp(160px, 22vw, 210px);
+  height: clamp(160px, 22vw, 210px);
+  border-radius:50%;
+  background: radial-gradient(50% 50% at 50% 50%,
+              rgba(179,0,176,.95) 0%,
+              var(--purple) 60%,
+              #520052 100%);
+  box-shadow:
+    0 0 20px 10px rgba(131,0,129,.55),
+    inset 0 0 30px rgba(255,255,255,.12);
+  margin-bottom: clamp(60px, 14vh, 150px);
+  cursor:pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+  position:relative;
+}
+
+/* мягкий жидкий blob-эффект формы (без transform!) */
+@keyframes blob {
+  0%   { border-radius: 65% 35% 50% 50% / 60% 65% 35% 50%; }
+
+  20%  { border-radius: 50% 65% 35% 55% / 55% 60% 65% 35%; }
+
+  40%  { border-radius: 35% 55% 65% 45% / 50% 55% 60% 65%; }
+
+  60%  { border-radius: 45% 35% 55% 65% / 65% 50% 55% 60%; }
+
+  80%  { border-radius: 60% 45% 35% 55% / 60% 65% 50% 55%; }
+
+  100% { border-radius: 65% 35% 50% 50% / 60% 65% 35% 50%; }
+}
+
+
+.circle {
+  animation: blob 6s ease-in-out infinite;
+}
+
+/* жидкое сияние вокруг круга */
+
+@keyframes gooPulse {
+  0%   { transform: scale(1);    opacity: 0.55; }
+  50%  { transform: scale(1.12); opacity: 0.85; }
+  100% { transform: scale(1);    opacity: 0.55; }
+}
+
+
+.circle:hover{
+  transform: scale(1.08);
+  box-shadow:
+    0 0 10px 10px rgba(131,0,129,.8),
+    inset 0 0 20px rgba(255,255,255,.15);
+}
+
+/* Press feedback */
+@keyframes pressPulse{ 0%{transform:scale(1)} 40%{transform:scale(.94)} 100%{transform:scale(1)} }
+.circle.pressed{ animation: pressPulse 180ms ease; }
+
+/* ====== RESPONSIVE TWEAKS ====== */
+@media (max-width: 768px){
+  .header{ top: clamp(22px, 5vh, 48px); }
+  .center{ gap: clamp(16px, 3.6vh, 28px); }
+  .circle{ margin-bottom: clamp(48px, 12vh, 120px); }
+}
+@media (max-width: 480px){
+  .center{ padding-left:12px; padding-right:12px; }
+  .circle{ margin-bottom: clamp(42px, 11vh, 100px); }
+}
+
+/* ====== ACCESSIBILITY ====== */
+@media (prefers-reduced-motion: reduce){
+  .fade-out, .circle, .circle:hover{ animation:none !important; transition:none !important; }
+  .loader{ animation:none !important; }
+}
+
+
+

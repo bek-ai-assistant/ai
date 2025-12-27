@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Assistant</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/voicechat.css">
+</head>
+<body class="locked">
+  <!-- Splash -->
+  <div id="splash">
+    <div class="splash-content">
+      <div class="loader"><img src="assets/icons/logo.svg" alt="Logo"></div>
+      <h1 id="typeTarget" class="nametext">Ai Assistant</h1>
+    </div>
+  </div>
+
+  <!-- ======= AUTH (Login / Register) ======= -->
+  <div class="auth-shell" id="authShell">
+    <div class="login-card" id="loginCard">
+      <h2 class="auth-title">Welcome</h2>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login -->
+      <div class="pane" id="pane-login">
+        <div class="input-group">
+          <img class="icon" src="assets/icons/Login.svg" alt="">
+          <input id="login" type="text" placeholder="Enter your Login">
+        </div>
+        <div class="input-group">
+          <img class="icon" src="assets/icons/Password.svg" alt="">
+          <input id="pass" type="password" placeholder="Enter your password">
+        </div>
+        <div class="actions">
+          <label class="remember"><input id="remember" type="checkbox"> Remember me</label>
+          <button id="enter" class="enter-btn">Enter</button>
+        </div>
+
+        <div class="hr"><span>or</span></div>
+        <!-- Google button (optional) -->
+        <div id="g_id_onload"
+             data-client_id="123006578426-pcclgiml8393nkd265trqc4t6q1rvbgh.apps.googleusercontent.com"
+             data-context="signin"
+             data-callback="onGoogleCredential"
+             data-auto_prompt="false"></div>
+        <div class="g_id_signin" data-type="standard" data-size="large" data-shape="rectangular"
+             data-theme="filled_black" data-text="signin_with" data-logo_alignment="left"></div>
+      </div>
+
+      <!-- Register -->
+      <div class="pane hidden" id="pane-register">
+        <div class="input-group">
+          <img class="icon" src="assets/icons/Login.svg" alt="">
+          <input id="reg-login" type="text" placeholder="Choose a login">
+        </div>
+        <div class="input-group">
+          <img class="icon" src="assets/icons/Password.svg" alt="">
+          <input id="reg-pass" type="password" placeholder="Choose a password">
+        </div>
+        <div class="input-group">
+          <img class="icon" src="assets/icons/Password.svg" alt="">
+          <input id="reg-pass2" type="password" placeholder="Repeat password">
+        </div>
+        <button id="register" class="enter-btn wide">Create account</button>
+      </div>
+
+      <p class="terms">By continuing you agree to our Terms & Privacy.</p>
+    </div>
+  </div>
+
+  <!-- ======= APP (после логина) ======= -->
+  <div id="app" style="display:none;">
+    <!-- Topbar -->
+    <div class="topbar" aria-label="Top bar">
+      <button class="burger" aria-label="Открыть меню" id="burgerBtn">
+        <span class="line"></span><span class="line"></span><span class="line"></span>
+      </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar навигация">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><img src="assets/icons/logo.svg" alt=""></div>
+        <h1>AI Assistant</h1>
+      </div>
+      <nav class="nav">
+        <button class="item" id="newChatBtn"><span class="dot"></span><span>New Chat</span></button>
+      </nav>
+      <div class="chat-row">
+      </div>
+      
+      
+      <div class="divider"></div>
+      <div class="list" id="chatList" aria-label="Список чатов"></div>
+      <div class="footer">
+        <div class="avatar" aria-hidden="true"></div>
+        <span>powered by <strong>Dr.Bek</strong></span>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" role="button" aria-label="Закрыть меню"></div>
+
+    <!-- Header -->
+    <header class="header"><h1>Speaking To AI Bot</h1></header>
+
+    <!-- Main -->
+    <main class="center">
+      <div class="circle-wrapper">
+      <div id="mainCircle" class="circle" role="button" aria-label="Toggle"></div>
+    </div>
+      <p id="status-text" class="subtitle">Go ahead. I'm listening...</p>
+
+      <div class="buttons">
+        <button class="btn" aria-label="File"><img src="assets/icons/Document.svg" alt="Video"></button>
+        <button class="btn" aria-label="Chat"><img src="assets/icons/Chat.svg" alt="Chat"></button>
+          <div class="settings-wrapper">
+            <button id="voiceSettingsBtn" class="btn" aria-label="Settings">
+              <img src="assets/icons/Settings.svg" alt="Settings">
+            </button>
+            <div id="settingsMenu" class="menu" style="display:none;">
+              <a><button class="menu-item">Language</button></a>
+              <a><button class="menu-item" data-action="ai-chat">Ai Chat</button></a>
+              <a href="https://www.instagram.com/bek_ofacc?igsh=MWppYjlrZXRjd2kxZA%3D%3D&utm_source=qr">
+                <button class="menu-item">Support</button>
+              </a>
+              <a><button id="enable-voice" class="menu-item">Enable Voice</button></a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat window (CSS управляет внешним видом) -->
+    <div class="chat-window"></div>
+
+    <!-- Chat bar -->
+    <div id="chatbar" class="chatbar" role="search" aria-label="Chat input">
+      <input id="chatInput" type="text" placeholder="Type your text here..." />
+      <button id="mic2" class="chat-mic" aria-label="Microphone1">
+        <img src="assets/icons/Microphone.svg" alt="Microphone1">
+      </button>
+      <button class="chat-mic" aria-label="Document">
+        <img src="assets/icons/Document.svg" alt="Video">
+      </button>
+      <button id="chatSettingsBtn" class="chat-mic" aria-label="Settings">
+        <img src="assets/icons/Settings.svg" alt="Settings">
+      </button>
+      
+      </div>
+      <div id="chatSettingsMenu" class="menu" style="display:none;">
+        <button class="menu-item" data-action="language">Language</button>
+      
+        <button class="menu-item" data-action="ai-chat">Ai Chat</button>
+      
+        <a href="https://www.instagram.com/bek_ofacc?igsh=MWppYjlrZXRjd2kxZA%3D%3D&utm_source=qr">
+          <button class="menu-item">Support</button>
+        </a>
+      
+        <button class="menu-item" id="enable-voice">Enable Voice</button>
+        
+    </div>
+    
+    </div>
+  </div>
+
+
+  <div id="right-starfield"></div>
+
+  <div id="left-starfield"></div>
+
+  <!-- Scripts -->
+
+ <script>
+  window.AI_KIT = { API_BASE: 'http://127.0.0.1:3001' };
+</script>
+
+
+
+
+
+
+
+
+
+  <!-- Порядок важен: -->
+  <script src="js/auth.js" defer></script>   <!-- управление логином/регистрацией и показом #app -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+
+
+  <script src="js/script.js" defer></script> <!-- сплэш, переходы Speaking/Chatting, меню -->
+  <script src="js/ai.js" defer></script>     <!-- чат + микрофон + fetch к /api/chat -->
+  <script src="js/chat.js" defer></script>  <!-- локальные чаты в sidebar -->
+</body>
+</html>

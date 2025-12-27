@@ -1,0 +1,19 @@
+{
+  "name": "bekai-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.26.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "google-auth-library": "^9.14.0",
+    "node-fetch": "^3.3.2"
+  }
+}
